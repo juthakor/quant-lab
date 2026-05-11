@@ -1,0 +1,22 @@
+{
+  "name": "quantlab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal mutual fund investment analysis and quantitative research lab.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @quantlab/web",
+    "dev:api": "npm run start:dev --workspace @quantlab/api",
+    "build": "npm run build --workspaces --if-present",
+    "build:quant": "g++ -std=c++20 -O2 -I packages/quant-engine/include packages/quant-engine/src/*.cpp -o packages/quant-engine/quantlab-engine",
+    "quant:sample": "npm run build:quant && packages/quant-engine/quantlab-engine packages/quant-engine/sample_nav.csv",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
